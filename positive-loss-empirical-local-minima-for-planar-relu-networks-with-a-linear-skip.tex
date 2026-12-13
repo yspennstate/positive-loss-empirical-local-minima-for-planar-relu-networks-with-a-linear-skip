@@ -45,7 +45,9 @@ Spurious local minima of two-layer ReLU networks are common in the population lo
 Shamir~\cite{ss}. For empirical losses, He, Wang and Tao~\cite[Theorem~1]{hwt} constructed infinitely many spurious
 local minima for networks with piecewise linear activations; their construction chooses the biases so that every
 pre-activation is positive on the data, and the network then acts linearly on the sample. The units here have no
-biases, so this construction is not available. A local minimum of a narrower network can be embedded into a wider one
+biases, so this construction is not available. Yun, Sra and Jadbabaie \cite{ysj} showed that the empirical loss of
+one-hidden-layer networks with ReLU-like activations has spurious local minima for most data sets, and Swirszcz,
+Czarnecki and Pascanu \cite{scp} exhibited bad local minima of ReLU networks on small explicit data sets. A local minimum of a narrower network can be embedded into a wider one
 by replicating a unit. Fukumizu and Amari~\cite{fa} studied this for smooth activations, and Fukumizu, Yamaguchi,
 Mototake and Tanaka~\cite[Proposition~8]{fymt} observed that for ReLU units whose zero set contains no data point the
 outputs on the data do not change in the replication directions. For bias-free networks with ReLU-like activations
@@ -321,6 +323,12 @@ the 35th International Conference on Machine Learning, 2018; arXiv:1712.08968.
 \bibitem{wsg} F.~Z.~Wu, B.~\c{S}im\c{s}ek and F.~Ged, Loss landscape of shallow ReLU-like neural networks: stationary
 points, saddle escape, and network embedding, International Conference on Learning Representations, 2025;
 arXiv:2402.05626.
+\bibitem{ysj} C.~Yun, S.~Sra and A.~Jadbabaie, Small nonlinearities in activation functions create bad local minima in
+neural networks, International Conference on Learning Representations, 2019; arXiv:1802.03487.
+
+\bibitem{scp} G.~Swirszcz, W.~M.~Czarnecki and R.~Pascanu, Local minima in training of neural networks,
+arXiv:1611.06310, 2016.
+
 \bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
 \url{https://github.com/yspennstate/math-brain-public}
 \bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
