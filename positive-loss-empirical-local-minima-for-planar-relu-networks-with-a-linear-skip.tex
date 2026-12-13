@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Positive-loss empirical local minima for planar ReLU networks with a linear skip}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Zimmermann, Grillo, Balakin and Loho proved that a one-hidden-layer ReLU network with a linear skip, trained on the
+Gaussian population loss against a planar teacher, has no spurious local minima with nonnegative output weights once the student is at least as wide as the teacher. They
+transferred this to the empirical loss for minima that persist on a ball of fixed radius, and asked whether ordinary
+positive-loss empirical local minima can be ruled out without that assumption. We show that they cannot. For every
+planar teacher with three distinct feature lines and positive output weights, almost surely, for every large enough
+Gaussian sample, the width-three empirical loss has a local minimum of positive loss with all three output weights
+positive. It comes from a width-two fit by splitting a unit whose zero line misses the sample.
+\end{abstract}
+
+\noindent\textbf{Keywords:} ReLU networks, skip connections, spurious local minima, empirical risk, loss landscape.\\
+\textbf{MSC 2020:} 68T07, 90C26, 62J02.
+
+\section{Introduction}
+
+Zimmermann, Grillo, Balakin and Loho~\cite{zbgl} study one-hidden-layer ReLU networks whose teacher has its feature
+directions in a two-dimensional subspace. Without a skip connection, they construct a planar teacher with three hidden
+units and positive output weights whose Gaussian population loss has a spurious local minimum at every student width at
+least three, with positive student output weights~\cite[Theorem~11]{zbgl}. With a learned linear skip, every local
+minimum of the population loss with nonnegative student output weights has zero loss, once the student is at least as
+wide as the teacher~\cite[Theorem~10]{zbgl}. For the empirical loss they prove the corresponding statement for minima
+that are minimal on a ball of fixed radius about themselves, when the sample is sufficiently accurate~\cite[Theorem~13]{zbgl}. In their concluding section they write:
+``Whether one can rule out ordinary positive-loss empirical local minima, without a fixed-radius stability assumption,
+remains open''~\cite[Section~7]{zbgl}.
+
+Spurious local minima of two-layer ReLU networks are common in the population loss, as shown by Safran and
+Shamir~\cite{ss}. For empirical losses, He, Wang and Tao~\cite[Theorem~1]{hwt} constructed infinitely many spurious
+local minima for networks with piecewise linear activations; their construction chooses the biases so that every
+pre-activation is positive on the data, and the network then acts linearly on the sample. The units here have no
+biases, so this construction is not available. A local minimum of a narrower network can be embedded into a wider one
+by replicating a unit. Fukumizu and Amari~\cite{fa} studied this for smooth activations, and Fukumizu, Yamaguchi,
+Mototake and Tanaka~\cite[Proposition~8]{fymt} observed that for ReLU units whose zero set contains no data point the
+outputs on the data do not change in the replication directions. For bias-free networks with ReLU-like activations
+and scalar output, Wu, \c{S}im\c{s}ek and Ged~\cite[Proposition~4.8]{wsg} showed that replication with positive
+coefficients preserves local minimality.
+
+We answer the question of~\cite[Section~7]{zbgl} negatively in the planar Gaussian setting with matching width
+(Theorem~\ref{thm:main}). The
+minima are replicated units of a width-two empirical fit, and replication keeps local minimality as long as the zero
+line of the replicated unit contains no sample point~\cite{fymt,wsg}. The new step is Lemma~\ref{lem:free}: for every
+large Gaussian sample, every width-two empirical fit has such a unit. It rests on the sign of the population residual
+on the zero lines of the limiting fit (Lemma~\ref{lem:pop}). The minima are non-strict.
+
+\section{Setting and result}
+
+Let $X,X_1,X_2,\ldots$ be independent standard Gaussian vectors in $\mathbb R^2$ and write $[a]_+=\max(a,0)$. For a
+student of width $m$ with skip vector $b\in\mathbb R^2$, output weights (masses) $s_i\in\mathbb R$ and unit vectors
+$w_i\in\mathbb R^2$, set
+\[
+ F_{b,s,w}(x)=b\cdot x+\sum_{i=1}^m s_i[w_i\cdot x]_+ .
+\]
+Fix a teacher $F^\star(x)=\sum_{j=1}^3t_j[v_j\cdot x]_+$ with $t_j>0$ and unit vectors $v_j$ spanning three distinct
+lines, and put
+\[
+ L_N(b,s,w)=\frac1{2N}\sum_{k=1}^N\bigl(F_{b,s,w}(X_k)-F^\star(X_k)\bigr)^2 .
+\]
+Local minima are taken in the product topology of $\mathbb R^2$ for the skip, $\mathbb R^m$ for the masses and the unit
+circle for each $w_i$. This is the parameter space and the notion of local minimum of~\cite[Definition~3]{zbgl}. The teacher itself, with
+$b=0$, is a width-three student of zero loss, so a local minimum of positive loss is spurious in their sense.
+
+\begin{theorem}\label{thm:main}
+Almost surely there is an integer $N_0$, depending on the sample sequence, such that for every $N\ge N_0$ the width-three loss $L_N$ has a local minimum
+with positive loss at which all three masses are positive. In particular, the probability that every local minimum of
+$L_N$ with nonnegative masses has zero loss tends to zero as $N\to\infty$.
+\end{theorem}
+
+\section{Proof}
+
+\subsection{Coordinates}
+
+Write $b^\star=\frac12\sum_jt_jv_j$ and $T(x)=\frac12\sum_jt_j|v_j\cdot x|$. The identity $[a]_+=(a+|a|)/2$ gives
+$F^\star(x)=b^\star\cdot x+T(x)$. For nonnegative masses put $q_i=s_iw_i/2$ and $u=b+\sum_iq_i-b^\star$. Then
+$F_{b,s,w}-F^\star=R_z$, where for $z=(u,q_1,\ldots,q_m)$
+\[
+ G_z(x)=\sum_{i=1}^m|q_i\cdot x|,\qquad A_z(x)=u\cdot x+G_z(x),\qquad R_z(x)=A_z(x)-T(x).
+\]
+Every $z\in\mathbb R^{2+2m}$ arises in this way. On the set where all $q_i$ are nonzero the change of coordinates is a
+homeomorphism onto the set of parameters with positive masses, with inverse $s_i=2\|q_i\|$, $w_i=q_i/\|q_i\|$ and
+$b=u+b^\star-\sum_iq_i$; here $\|\cdot\|$ is the Euclidean norm. A local minimum of $z\mapsto\frac1{2N}\sum_kR_z(X_k)^2$
+at which all $q_i$ are nonzero is therefore a local minimum of $L_N$ with positive masses.
+
+Write $\langle f,g\rangle_P=\mathbb E[f(X)g(X)]$, $\|f\|_P^2=\langle f,f\rangle_P$ and
+$\|f\|_N^2=N^{-1}\sum_{k=1}^Nf(X_k)^2$. For width two, $z\in\mathbb R^6$, and we write $\ell(z)=\frac12\|R_z\|_P^2$
+and $\ell_N(z)=\frac12\|R_z\|_N^2$.
+
+\subsection{Width-two fits}
+
+\begin{lemma}\label{lem:fits}
+Almost surely, for all sufficiently large $N$ the function $\ell_N$ attains its minimum, all its minimizers lie in a
+fixed bounded set, and every limit point of minimizers $z_N$ along a subsequence minimizes $\ell$.
+\end{lemma}
+
+\begin{proof}
+Since $G_z$ is even and $X$ is symmetric, the cross term between $u\cdot X$ and $G_z(X)$ has mean zero, and the cross
+term in $G_z^2$ is nonnegative, so
+\[
+ \|A_z\|_P^2=\|u\|^2+\|G_z\|_P^2\ge\|u\|^2+\|q_1\|^2+\|q_2\|^2=\|z\|^2 .
+\]
+We have $|A_z(x)-A_{z'}(x)|\le\sqrt3\,\|z-z'\|\,\|x\|$ and $|T(x)|\le\frac12(\sum_jt_j)\|x\|$, so on a ball of
+parameters the differences of $A_z^2$ and of $R_z^2$ are bounded by a constant times $\|z-z'\|\,\|x\|^2$. The strong
+law of large numbers on a countable dense set of parameters, together with $N^{-1}\sum_k\|X_k\|^2\to2$, gives almost
+surely $\|A_z\|_N^2\to\|A_z\|_P^2$ and $\|R_z\|_N^2\to\|R_z\|_P^2$ uniformly on bounded sets. Uniform convergence on the
+unit sphere and homogeneity give $\|A_z\|_N^2\ge\|z\|^2/2$ for all $z$ once $N$ is large, so $\ell_N$ is coercive and
+attains its minimum. A minimizer $z_N$ satisfies $\|R_{z_N}\|_N\le\|T\|_N$ by comparison with $z=0$, hence
+$\|z_N\|\le\sqrt2\,\|A_{z_N}\|_N\le2\sqrt2\,\|T\|_N$, which is bounded. Passing to the limit in
+$\ell_N(z_N)\le\ell_N(z)$ for fixed $z$ shows that limit points minimize $\ell$.
+\end{proof}
+
+\begin{lemma}\label{lem:pop}
+Let $z_\ast=(u_\ast,q_{\ast,1},q_{\ast,2})$ minimize $\ell$ and put $R=R_{z_\ast}$. Then $u_\ast=0$, $\ell(z_\ast)>0$,
+the vectors $q_{\ast,1},q_{\ast,2}$ are nonzero and span distinct lines, and for some $i$ the residual $R$ is negative
+at both unit vectors on the line $\{x:q_{\ast,i}\cdot x=0\}$.
+\end{lemma}
+
+\begin{proof}
+The function $G_{z_\ast}-T$ is even and $u_\ast\cdot x$ is odd, so $\ell(z_\ast)=\frac12\|u_\ast\|^2+\frac12\|G_{z_\ast}-T\|_P^2$,
+and minimality gives $u_\ast=0$. A width-two student has at most two zero lines, so some teacher line
+$\{v_j\cdot x=0\}$ is not among them. Near a nonzero point of that line $T$ is not differentiable while $G_{z_\ast}$ is
+linear, so $R\neq0$ there; by continuity and the positive Gaussian density, $\ell(z_\ast)>0$.
+
+Put $G=G_{z_\ast}$. Since $\lambda\mapsto\ell(\lambda z_\ast)$ is minimal at $\lambda=1$, $\langle R,G\rangle_P=0$, and
+so $\langle R,T\rangle_P=\langle R,G\rangle_P-\|R\|_P^2<0$. Suppose the nonzero vectors among $q_{\ast,1},q_{\ast,2}$
+span at most one line. Two parallel generators $q$ and $cq$ satisfy $|q\cdot x|+|cq\cdot x|=(1+|c|)|q\cdot x|$, so
+$G$ is represented with one generator and the other slot is free. Since the $t_j$ are positive,
+$\langle R,|v_j\cdot x|\rangle_P<0$ for some $j$, and putting $\varepsilon v_j$ in the free slot changes $\ell$ by
+$\varepsilon\langle R,|v_j\cdot x|\rangle_P+O(\varepsilon^2)<0$ for small $\varepsilon>0$, a contradiction. Hence both
+generators are nonzero and span distinct lines.
+
+The two zero lines divide the plane into four closed sectors. On a sector generated by unit vectors $e,f$, write
+$x=\alpha e+\beta f$ with $\alpha,\beta\ge0$. There $G$ is linear, while $T$ is subadditive and positively homogeneous,
+so $R(x)\ge\alpha R(e)+\beta R(f)$. If $R$ were nonnegative at the four unit vectors on the zero lines, $R$ would be
+nonnegative everywhere. As $G(x)>0$ for $x\ne0$ and $\langle R,G\rangle_P=0$, this would force $R=0$, contradicting
+$\ell(z_\ast)>0$. So $R<0$ at some unit vector on a zero line, and since $R$ is even, also at its negative.
+\end{proof}
+
+\begin{lemma}\label{lem:free}
+Almost surely, for all sufficiently large $N$, every minimizer $z_N$ of $\ell_N$ has two nonzero generators, positive
+loss, and a generator $q_{N,i}$ with $q_{N,i}\cdot X_k\ne0$ for $k=1,\ldots,N$.
+\end{lemma}
+
+\begin{proof}
+Work on the event of Lemma~\ref{lem:fits} on which all $X_k$ are nonzero. If infinitely many minimizers had a zero
+generator or zero loss, a subsequence would converge to a minimizer of $\ell$ with a zero generator or, by uniform
+convergence, with zero loss, contrary to Lemma~\ref{lem:pop}.
+
+Suppose that along an infinite subsequence a minimizer $z_N$ has a sample point on the zero line of each generator.
+Pass to a further subsequence converging to a minimizer $z_\ast$ of $\ell$, and take $i$ as in Lemma~\ref{lem:pop}. Let
+$h_N$ be the unit vector obtained by rotating $q_{N,i}/\|q_{N,i}\|$ by $\pi/2$; then $h_N$ converges to the
+corresponding vector $h_\ast$ for $q_{\ast,i}$. Since $(z,x)\mapsto R_z(x)$ is continuous and $R_z$ is positively
+homogeneous, $R_{z_N}(X_k)=\|X_k\|R_{z_N}(\pm h_N)<0$ for every sample point $X_k$ on the line
+$\{q_{N,i}\cdot x=0\}$, once the index is large.
+
+Vary $q_{N,i}$ to $q_{N,i}+\tau h_N$ with the other coordinates fixed. For $X_k$ on the zero line,
+$|(q_{N,i}+\tau h_N)\cdot X_k|=|\tau|\,|h_N\cdot X_k|$; for the other sample points the term is differentiable at
+$\tau=0$. Hence the right derivative minus the left derivative of $\tau\mapsto\ell_N$ at $\tau=0$ is
+\[
+ \frac2N\sum_{k:\,q_{N,i}\cdot X_k=0}R_{z_N}(X_k)\,|h_N\cdot X_k| ,
+\]
+a nonempty sum of negative terms. At a minimum of a function of one variable the left derivative is at most zero and
+the right derivative at least zero, so this difference is nonnegative, a contradiction.
+\end{proof}
+
+\subsection{Splitting a unit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N$ be as in Lemma~\ref{lem:free}, let $z_N=(u,q_1,q_2)$ be a minimizer of $\ell_N$, and label the generators so
+that no sample point lies on the zero line of $q_1$. Consider the width-three parameter $(u,q_1/2,q_1/2,q_2)$. For
+$p_1,p_2$ close enough to $q_1/2$, the numbers $p_1\cdot X_k$ and $p_2\cdot X_k$ have the sign of $q_1\cdot X_k$ for
+every $k$, so
+\[
+ |p_1\cdot X_k|+|p_2\cdot X_k|=|(p_1+p_2)\cdot X_k|\qquad(1\le k\le N).
+\]
+Near $(u,q_1/2,q_1/2,q_2)$ the width-three empirical loss at $(u',p_1,p_2,q_2')$ therefore equals $\ell_N(u',p_1+p_2,q_2')$,
+which is at least $\ell_N(z_N)$, the value at the split parameter. So the split parameter is a local minimum in the
+coordinates $z$; this is the replication argument of~\cite[Proposition~8]{fymt} and~\cite[Proposition~4.8]{wsg},
+applied with a linear skip. All three generators are nonzero, so by the change of coordinates it is a local minimum of $L_N$ with
+three positive masses, and its loss $\ell_N(z_N)$ is positive by Lemma~\ref{lem:free}.
+
+The events involved are measurable: with the sample as variables, the conditions defining a local minimum of $L_N$ of
+positive loss with nonnegative masses are first-order formulas over the reals in polynomial equalities and
+inequalities, since the ReLU is piecewise linear, so by quantifier elimination they define semialgebraic, hence Borel,
+sets of samples. The indicator of the event that every local minimum with nonnegative masses has zero loss tends to zero
+almost surely, so its probability tends to zero.
+\end{proof}
+
+\begin{remark}
+The minimum is not strict: moving mass between the two copies, $(p_1,p_2)=((\frac12+\delta)q_1,(\frac12-\delta)q_1)$,
+keeps the loss constant. The proof gives minimality on the neighbourhood where the signs of the split unit on the
+sample do not change, whose size is governed by the angle between the zero line of $q_1$ and the nearest sample point.
+In the population loss these points are not local minima, by~\cite[Theorem~10]{zbgl}; and by~\cite[Theorem~13]{zbgl},
+under their accuracy condition on the sample, a positive-loss minimum cannot stay minimal on a ball of fixed radius.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Strict minima.} Does $L_N$ have, with probability tending to one, a positive-loss local minimum with
+positive masses that is strict modulo the symmetries of the parameterization? The minima above come from a width-two
+fit and always carry the mass-transfer direction; a strict minimum would need three distinct student lines.
+
+\item \emph{Three distinct lines.} Is there, for large $N$, a positive-loss local minimum with positive masses whose
+three generators span three distinct lines? The proof only produces minima with two distinct lines, because it starts
+from a width-two fit.
+
+\item \emph{Dimension three.} Does Theorem~\ref{thm:main} hold for Gaussian inputs in $\mathbb R^3$ with a planar
+teacher? The proof stops at Lemma~\ref{lem:pop}: in three dimensions a zero set is a plane, which a minimizer can make
+contain two sample points, and the sector argument gives a negative residual on a ray, not on a whole plane.
+
+\item \emph{Radius.} Do the positive-loss local minima with nonnegative masses become minimal only on balls whose
+radius tends to zero as $N\to\infty$, and at what rate? The proof bounds the radius from below by the angle between a
+zero line and the nearest sample point, but says nothing about how large the minimality neighbourhood of these or other
+minima can be.
+
+\item \emph{Basins.} Does gradient descent on $L_N$ from a standard random initialization converge to a positive-loss
+minimum of this kind with probability bounded away from zero? The proof locates these minima but says nothing about
+their basins of attraction.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The script \texttt{check.py} constructs, for fixed teachers and seeded Gaussian samples, width-two fits whose
+activation signs are fixed on the sample, by alternating least squares inside an activation cell. It records the
+positive loss, the margin by which every sample point avoids every zero line, and the positive masses of the split
+width-three parameter, and it checks by random perturbations that the split parameter is not improved nearby. Its output
+is \texttt{CHECK.log}. These checks illustrate the theorem on explicit samples; the proof does not depend on them. The
+script needs only Python~3 and its standard library and is distributed with the source files at
+\url{https://github.com/yspennstate/positive-loss-empirical-local-minima-for-planar-relu-networks-with-a-linear-skip}.
+The work used Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain Framework~\cite{BrainFramework}.\par}
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The author thanks Jakob Paul Zimmermann, Moritz Grillo, Andrei Balakin and Georg Loho, whose paper~\cite{zbgl} poses
+the question answered here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project and its list of problems, from which the question of Zimmermann, Grillo, Balakin and Loho~\cite[Section~7]{zbgl}
+was taken. Three AI sessions took part. An OpenAI Codex session wrote the proof. A second Codex session, given the manuscript and
+its claim as an auditor, returned the verdict that the proof is complete. A Claude Opus 5.5 (Anthropic) session, which consulted a second Claude model acting as
+reviewer, checked the proof by hand, checked the cited statements against their sources, wrote \texttt{check.py}, the
+present text and the open problems. The question and the population and fixed-radius results are due to Zimmermann,
+Grillo, Balakin and Loho~\cite{zbgl}; the replication step is due to Fukumizu, Yamaguchi, Mototake and
+Tanaka~\cite{fymt} and Wu, \c{S}im\c{s}ek and Ged~\cite{wsg}. The new part is Lemma~\ref{lem:free} and its consequence,
+Theorem~\ref{thm:main}. No proof assistant was used. The human author
+directed and authorized the final release of this paper, stands behind every mathematical claim, citation and any
+remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{tabular}{p{0.32\linewidth}p{0.62\linewidth}}
+\toprule
+ Symbol & Meaning\\
+\midrule
+ $X,X_k,N$ & Gaussian input, sample points, sample size.\\
+ $m,i,j,k$ & Student width; student, teacher and sample indices.\\
+ $b,s_i,w_i$ & Student skip, mass and unit direction.\\
+ $t_j,v_j,F^\star$ & Teacher masses, unit directions and predictor.\\
+ $L_N$ & Empirical loss of the student.\\
+ $b^\star,T$ & Linear and even parts of the teacher.\\
+ $u,q_i,z$ & Linear mismatch, generators and coordinates.\\
+ $G_z,A_z,R_z$ & Even part of the student, adjusted predictor, residual.\\
+ $\ell,\ell_N$ & Width-two population and empirical losses.\\
+ $z_N,z_\ast,R,G$ & Width-two minimizers, a limiting minimizer, its residual and even part.\\
+ $e,f,\alpha,\beta$ & Sector generators and sector coordinates.\\
+ $\lambda,c,\varepsilon$ & Scaling factor, ratio of parallel generators, small slot weight.\\
+ $\langle\cdot,\cdot\rangle_P,\|\cdot\|_P,\|\cdot\|_N$ & Population inner product and norm, empirical seminorm.\\
+ $h_N,\tau,p_1,p_2$ & Unit vector on a zero line, line perturbation, perturbed copies.\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{9}
+\bibitem{zbgl} J.~P.~Zimmermann, M.~Grillo, A.~Balakin and G.~Loho, Removing spurious minima for planar features by skip
+connections, arXiv:2610.01728v2, 2026.
+\bibitem{fa} K.~Fukumizu and S.~Amari, Local minima and plateaus in hierarchical structures of multilayer perceptrons,
+Neural Networks \textbf{13} (2000), no.~3; doi:10.1016/S0893-6080(00)00009-5.
+\bibitem{fymt} K.~Fukumizu, S.~Yamaguchi, Y.~Mototake and M.~Tanaka, Semi-flat minima and saddle points by embedding
+neural networks to overparameterization, Advances in Neural Information Processing Systems 32, 2019; arXiv:1906.04868.
+\bibitem{hwt} F.~He, B.~Wang and D.~Tao, Piecewise linear activations substantially shape the loss surfaces of neural
+networks, International Conference on Learning Representations, 2020; arXiv:2003.12236.
+\bibitem{ss} I.~Safran and O.~Shamir, Spurious local minima are common in two-layer ReLU neural networks, Proceedings of
+the 35th International Conference on Machine Learning, 2018; arXiv:1712.08968.
+\bibitem{wsg} F.~Z.~Wu, B.~\c{S}im\c{s}ek and F.~Ged, Loss landscape of shallow ReLU-like neural networks: stationary
+points, saddle escape, and network embedding, International Conference on Learning Representations, 2025;
+arXiv:2402.05626.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
