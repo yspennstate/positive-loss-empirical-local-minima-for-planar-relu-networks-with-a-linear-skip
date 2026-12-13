@@ -212,7 +212,9 @@ almost surely, so its probability tends to zero.
 The minimum is not strict: moving mass between the two copies, $(p_1,p_2)=((\frac12+\delta)q_1,(\frac12-\delta)q_1)$,
 keeps the loss constant. The proof gives minimality on the neighbourhood where the signs of the split unit on the
 sample do not change, whose size is governed by the angle between the zero line of $q_1$ and the nearest sample point.
-In the population loss these points are not local minima, by~\cite[Theorem~10]{zbgl}; and by~\cite[Theorem~13]{zbgl},
+For large $N$ these points are not local minima of the population loss: their population loss tends to the positive
+minimum of $\ell$ along subsequences, while every population local minimum with nonnegative masses has zero
+loss~\cite[Theorem~10]{zbgl}; and by~\cite[Theorem~13]{zbgl},
 under their accuracy condition on the sample, a positive-loss minimum cannot stay minimal on a ball of fixed radius.
 \end{remark}
 
@@ -272,7 +274,7 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project and its list of problems, from which the question of Zimmermann, Grillo, Balakin and Loho~\cite[Section~7]{zbgl}
-was taken. Three AI sessions took part. An OpenAI Codex session wrote the proof. A second Codex session, given the manuscript and
+was taken. An OpenAI Codex session wrote the proof. A second Codex session, given the manuscript and
 its claim as an auditor, returned the verdict that the proof is complete. A Claude Opus 5.5 (Anthropic) session, which consulted a second Claude model acting as
 reviewer, checked the proof by hand, checked the cited statements against their sources, wrote \texttt{check.py}, the
 present text and the open problems. The question and the population and fixed-radius results are due to Zimmermann,
@@ -309,7 +311,7 @@ remaining error, and assumes full and sole scholarly responsibility.
 \bibitem{zbgl} J.~P.~Zimmermann, M.~Grillo, A.~Balakin and G.~Loho, Removing spurious minima for planar features by skip
 connections, arXiv:2610.01728v2, 2026.
 \bibitem{fa} K.~Fukumizu and S.~Amari, Local minima and plateaus in hierarchical structures of multilayer perceptrons,
-Neural Networks \textbf{13} (2000), no.~3; doi:10.1016/S0893-6080(00)00009-5.
+Neural Networks \textbf{13} (2000), no.~3, 317--327; doi:10.1016/S0893-6080(00)00009-5.
 \bibitem{fymt} K.~Fukumizu, S.~Yamaguchi, Y.~Mototake and M.~Tanaka, Semi-flat minima and saddle points by embedding
 neural networks to overparameterization, Advances in Neural Information Processing Systems 32, 2019; arXiv:1906.04868.
 \bibitem{hwt} F.~He, B.~Wang and D.~Tao, Piecewise linear activations substantially shape the loss surfaces of neural
