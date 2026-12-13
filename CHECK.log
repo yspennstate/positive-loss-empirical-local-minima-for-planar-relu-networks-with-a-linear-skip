@@ -1,0 +1,10 @@
+Seeded runs; each PASS line exhibits a positive-loss width-three local minimum with three positive masses.
+symmetric N=200 seed=1: loss=0.00662932 teacher_loss=0 masses=(0.7321,0.7321,1.4944) min_line_margin=1.826e-02 min_loss_change_over_4000_perturbations=6.592e-17 PASS
+symmetric N=200 seed=2: loss=0.00684319 teacher_loss=0 masses=(0.7576,0.7576,1.3934) min_line_margin=4.111e-03 min_loss_change_over_4000_perturbations=1.735e-18 PASS
+symmetric N=1000 seed=1: loss=0.00957613 teacher_loss=0 masses=(0.7309,0.7309,1.4906) min_line_margin=2.921e-04 min_loss_change_over_4000_perturbations=-2.776e-17 PASS
+symmetric N=1000 seed=2: loss=0.00876579 teacher_loss=0 masses=(0.7354,0.7354,1.4763) min_line_margin=2.405e-03 min_loss_change_over_4000_perturbations=5.204e-18 PASS
+uneven N=200 seed=1: loss=0.00429943 teacher_loss=0 masses=(1.3759,1.3759,1.4411) min_line_margin=2.824e-03 min_loss_change_over_4000_perturbations=-2.602e-18 PASS
+uneven N=200 seed=2: loss=0.00505301 teacher_loss=0 masses=(0.7093,0.7093,2.8019) min_line_margin=8.964e-04 min_loss_change_over_4000_perturbations=-1.735e-18 PASS
+uneven N=1000 seed=1: loss=0.00426549 teacher_loss=0 masses=(0.7039,0.7039,2.7607) min_line_margin=1.503e-03 min_loss_change_over_4000_perturbations=-3.469e-18 PASS
+uneven N=1000 seed=2: loss=0.00454473 teacher_loss=0 masses=(0.7075,0.7075,2.7869) min_line_margin=7.444e-04 min_loss_change_over_4000_perturbations=-1.735e-17 PASS
+ALL PASS
