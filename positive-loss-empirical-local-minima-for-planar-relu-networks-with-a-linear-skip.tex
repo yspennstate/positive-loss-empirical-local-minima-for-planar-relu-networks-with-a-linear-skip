@@ -21,7 +21,7 @@ Zimmermann, Grillo, Balakin and Loho proved that a one-hidden-layer ReLU network
 Gaussian population loss against a planar teacher, has no spurious local minima with nonnegative output weights once the student is at least as wide as the teacher. They
 transferred this to the empirical loss for minima that persist on a ball of fixed radius, and asked whether ordinary
 positive-loss empirical local minima can be ruled out without that assumption. We show that they cannot. For every
-planar teacher with three distinct feature lines and positive output weights, almost surely, for every large enough
+planar teacher with three distinct feature lines and positive output weights, almost surely, for every sufficiently large
 Gaussian sample, the width-three empirical loss has a local minimum of positive loss with all three output weights
 positive. It comes from a width-two fit by splitting a unit whose zero line misses the sample.
 \end{abstract}
@@ -57,7 +57,8 @@ We answer the question of~\cite[Section~7]{zbgl} negatively in the planar Gaussi
 minima are replicated units of a width-two empirical fit, and replication keeps local minimality as long as the zero
 line of the replicated unit contains no sample point~\cite{fymt,wsg}. The new step is Lemma~\ref{lem:free}: for every
 large Gaussian sample, every width-two empirical fit has such a unit. It rests on the sign of the population residual
-on the zero lines of the limiting fit (Lemma~\ref{lem:pop}). The minima are non-strict.
+on the zero lines of the limiting fit (Lemma~\ref{lem:pop}). The minima are non-strict. The notation is collected in
+Appendix~\ref{app:notation}.
 
 \section{Setting and result}
 
@@ -84,6 +85,9 @@ $L_N$ with nonnegative masses has zero loss tends to zero as $N\to\infty$.
 
 \section{Proof}
 
+We first rewrite the loss in coordinates in which a positive mass and a unit direction become one vector, then study
+width-two fits of the population and empirical losses, and finally split one unit of an empirical fit.
+
 \subsection{Coordinates}
 
 Write $b^\star=\frac12\sum_jt_jv_j$ and $T(x)=\frac12\sum_jt_j|v_j\cdot x|$. The identity $[a]_+=(a+|a|)/2$ gives
@@ -102,6 +106,9 @@ $\|f\|_N^2=N^{-1}\sum_{k=1}^Nf(X_k)^2$. For width two, $z\in\mathbb R^6$, and we
 and $\ell_N(z)=\frac12\|R_z\|_N^2$.
 
 \subsection{Width-two fits}
+
+The width-two empirical fits exist for large samples and converge to population fits; the shape of the population
+residual then forces every empirical fit to have a unit whose zero line misses the sample.
 
 \begin{lemma}\label{lem:fits}
 Almost surely, for all sufficiently large $N$ the function $\ell_N$ attains its minimum, all its minimizers lie in a
